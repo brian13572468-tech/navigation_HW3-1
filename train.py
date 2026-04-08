@@ -24,7 +24,7 @@ def main():
     clip_val = 0.2
     lr = 1e-4
     n_iter = 30000
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device = "cpu"
 
     # Parameters that are fixed
     # ----------------------------
@@ -55,9 +55,12 @@ def main():
     if not os.path.exists(save_dir):
         os.mkdir(save_dir)
 
-    if os.path.exists(os.path.join(save_dir, "model.pt")):
+    if os.path.exists(os.path.join(save_dir, "model-00000.pt")):
         print("Loading the model ... ", end="")
-        state_dict = torch.load(os.path.join(save_dir, "model.pt"))
+        state_dict = torch.load(
+    os.path.join(save_dir, "model-00000.pt"),
+    map_location=torch.device('cpu')
+)
         policy_net.load_state_dict(state_dict["PolicyNet"])
         value_net.load_state_dict(state_dict["ValueNet"])
         start_it = state_dict["it"]
